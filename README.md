@@ -10,12 +10,15 @@ A full-stack AWS application that automatically backs up GitHub repositories to 
 
 ## 🏗️ Architecture
 
-```
-GitHub Push Event → API Gateway → Lambda Function → S3 Bucket
-                      ↓
-                Secrets Manager (GitHub PAT)
-```
+```mermaid
+sequenceDiagram
+    GitHub->>API Gateway: Webhook (push event)
+    API Gateway->>Lambda: Invoke function
+    Lambda ->>AWS Secrets Manager: Read Github PAT
+    Lambda->>GitHub API: Fetch repo zipball
+    Lambda->>S3: Store archive
 
+```
 ### Components:
 - **AWS CDK (TypeScript)**: Infrastructure as Code
 - **API Gateway**: Webhook endpoint for GitHub events
@@ -33,6 +36,7 @@ GitHub Push Event → API Gateway → Lambda Function → S3 Bucket
 - 📊 **Monitored**: CloudWatch logging and API Gateway access logs
 - 🏗️ **Infrastructure as Code**: Complete CDK deployment
 
+<!--
 ## 🛠️ Tech Stack
 
 - **Infrastructure**: AWS CDK (TypeScript)
@@ -43,6 +47,7 @@ GitHub Push Event → API Gateway → Lambda Function → S3 Bucket
 - **Monitoring**: CloudWatch Logs
 - **Build Tool**: Maven
 - **Testing**: JUnit 5 + Mockito
+-->
 
 ## 📋 Prerequisites
 
@@ -57,7 +62,7 @@ GitHub Push Event → API Gateway → Lambda Function → S3 Bucket
 ### 1. Clone and Setup
 
 ```bash
-git clone <your-repo-url>
+git clone git@github.com:pravin-ba/RepositorytoS3.git
 cd RepositorytoS3
 npm install
 ```
@@ -66,7 +71,7 @@ npm install
 
 ```bash
 cd lambda
-mvn clean package -DskipTests
+mvn clean package
 cd ..
 ```
 
@@ -180,44 +185,19 @@ curl -X POST https://[api-id].execute-api.[region].amazonaws.com/prod/webhook \
 ```bash
 npx cdk deploy
 ```
-
+<!-->
 ### Production
 
 ```bash
 npx cdk deploy --require-approval never
 ```
-
+-->
 ### Cleanup
 
 ```bash
 npx cdk destroy
 ```
 
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
-
-## 📝 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 🙏 Acknowledgments
-
-- AWS CDK for infrastructure as code
-- GitHub API for repository access
-- AWS Lambda for serverless compute
-- Maven for Java dependency management
-
-## 📞 Support
-
-For questions or issues:
-- Create an issue in this repository
-- Check CloudWatch logs for debugging
-- Review AWS CDK documentation
 
 ---
 
